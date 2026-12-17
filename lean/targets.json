@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8b7a3bb113b3ec45ebc5533bcb0f51465555b0be847ae5f31fa6dbc4f4686bb5",
-      "source": {
-        "revision": "d9846cf651a21c1292fbfad6ebda0eb7859a6f2f",
-        "path": "README.md",
-        "sha256": "d15b76ed6dd24182529a44f2536891cf82127e0a6dd6a480e0805ba421df9065",
-        "authors": [
-          "Juliet Whidden"
-        ],
-        "locator": "Section 1, Question 1.1, page 1.",
-        "prior_credit": "Juliet Whidden posed the question. Trureturing supplied the six-dimensional counterexample and its Lean refutation, frozen in pull request 44781."
-      },
       "reading": {
         "en": {
           "statement": "Let $P_1,\\ldots,P_s\\subseteq\\mathbb{R}^d$ be integral polytopes, each containing an interior lattice point. Let $\\alpha_i\\in[0,1]$ for $i=1,\\ldots,s$, with $\\sum_{i=1}^s\\alpha_i=1$. Suppose their Minkowski convex combination\n$$\nP=\\alpha_1P_1+\\cdots+\\alpha_sP_s\n$$\nis also an integral polytope. Must $P$ contain an interior lattice point?",
@@ -35,7 +23,43 @@
           "title": "整多胞体的闵可夫斯基凸组合中的内部格点",
           "value": "准确记录内部格点的保持性问题，并将其与经过形式化验证的六维反例关联。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Dimension zero is the one-point space, so every nonempty polytope has its unique lattice point in its interior. A single summand has weight one. Zero weights contribute zero, and a point can still be chosen from each such summand because the summands are nonempty. A positive-weight summand with nonempty ambient interior ensures that the combination is full-dimensional by varying its point while fixing the others.",
+        "correspondence": {
+          "conclusion": "The registered universal assertion requires the integral combination to contain an ambient interior lattice point. The pinned result proves its negation.",
+          "correspondence": "The frozen English manuscript, both official website locales, and the closed Lean proposition agree on the domains, definitions, hypotheses, and consequent. The counterexample specializes the original universal quantifiers to dimension six, two summands, and equal weights.",
+          "definitions": "The coordinate space is Fin d → ℝ with its standard topology. Lattice points are coordinatewise casts from Fin d → ℤ. An integral polytope is the real convex hull of a finite nonempty set of lattice points. The combination consists of all finite weighted sums obtained by choosing one point from each summand.",
+          "hypotheses": "The family is nonempty. Each summand is integral and has an ambient interior lattice point. Every real weight belongs to [0,1], their sum is one, and the combination is integral.",
+          "reviewer": "site-review-0bex66SIUSF4-rJUghCcrts47z6rsFQhGgTiNuW5ffY",
+          "scope": "Question 1.1 is a single yes-or-no question. Conjecture 1.3(ii) is its relative-convexity formulation. The degree-region and translation formulations in (i) and (iii) are separately stated and related by Proposition 2.4. The paper’s dimension-two, dimension-three and common unimodular-matrix results are special cases of the surrounding research.",
+          "source_statement": "Juliet Whidden, arXiv:2612.21284v1, Section 1, Question 1.1, page 1, asks whether integrality of a Minkowski convex combination guarantees an interior lattice point when every integral summand has one. Conjecture 1.3(ii) expresses the same assertion for each dimension in terms of relative convexity. [Whidden, Question 1.1](https://arxiv.org/html/2612.21284v1#S1.Thmthm1) [Conjecture 1.3](https://arxiv.org/html/2612.21284v1#S1.Thmthm3)"
+        },
+        "dependencies": "The target uses Mathlib for real convex hulls, finite sums and the topology of finite real products. Submission.lean imports Target and the full Trureturing certificate at f756fd7a6fd9869b09ad875b9114a42b6a8d663d, using WhiddenQuestion11Refutation.result directly as wishpool_disproof. [Pinned Lean refutation](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S0/Certificates/Geometry/WhiddenQuestion11Refutation.lean#L385-L400)",
+        "domains": "Natural ambient dimension d, positive finite family size s, real weights and coordinates, and integer lattice coordinates. Interior is ambient topological interior.",
+        "evidence": {
+          "audit_sha256": "9fab8cdeabe8914c026b638293e7eddc07517cd04c7e06d8583fc0aeae63dc83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b5a26180d23a154ca9c3c9c2955c42ad71966cfea9d89e6afe3043e3a6d26738"
+        },
+        "nonvacuity": "For d ≥ 1, taking every summand equal to [−1,1]^d gives an integral combination with the origin in its interior. The pinned pair in dimension six meets every hypothesis and its integral midpoint violates the conclusion.",
+        "preparer": "site-publication-d9846cf651a21c1292fbfad6ebda0eb7859a6f2f",
+        "reviewer": "site-review-0bex66SIUSF4-rJUghCcrts47z6rsFQhGgTiNuW5ffY",
+        "source_sha256": "d15b76ed6dd24182529a44f2536891cf82127e0a6dd6a480e0805ba421df9065",
+        "target_digest": "8b7a3bb113b3ec45ebc5533bcb0f51465555b0be847ae5f31fa6dbc4f4686bb5"
+      },
+      "source": {
+        "authors": [
+          "Juliet Whidden"
+        ],
+        "locator": "Section 1, Question 1.1, page 1.",
+        "path": "README.md",
+        "prior_credit": "Juliet Whidden posed the question. Trureturing supplied the six-dimensional counterexample and its Lean refutation, frozen in pull request 44781.",
+        "revision": "d9846cf651a21c1292fbfad6ebda0eb7859a6f2f",
+        "sha256": "d15b76ed6dd24182529a44f2536891cf82127e0a6dd6a480e0805ba421df9065"
+      },
+      "state": "ready",
+      "target_digest": "8b7a3bb113b3ec45ebc5533bcb0f51465555b0be847ae5f31fa6dbc4f4686bb5"
     }
   }
 }

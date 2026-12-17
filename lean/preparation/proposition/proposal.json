@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The ambient dimension $d$ is arbitrary and $s\\ge 1$. An integral polytope is the convex hull of a finite nonempty subset of $\\mathbb{Z}^d$, embedded in $\\mathbb{R}^d$.",
+      "id": "integral",
+      "lean_fragment": "private abbrev WhiddenQuestion11Space (d : ℕ) := Fin d → ℝ\n\nprivate def whiddenQuestion11Lattice {d : ℕ} (v : Fin d → ℤ) : WhiddenQuestion11Space d :=\n  fun i => (v i : ℝ)\n\nprivate def whiddenQuestion11IntegralPolytope {d : ℕ} (P : Set (WhiddenQuestion11Space d)) : Prop :=\n  ∃ V : Set (Fin d → ℤ), V.Finite ∧ V.Nonempty ∧ P = convexHull ℝ (whiddenQuestion11Lattice '' V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Interior is taken in the ambient space $\\mathbb{R}^d$.",
+      "id": "interior",
+      "lean_fragment": "private def whiddenQuestion11InteriorLattice {d : ℕ} (P : Set (WhiddenQuestion11Space d)) : Prop :=\n  ∃ v : Fin d → ℤ, whiddenQuestion11Lattice v ∈ interior P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Minkowski convex combination is the set of all sums $\\sum_{i=1}^s\\alpha_i x_i$ with $x_i\\in P_i$ for every $i$.",
+      "id": "mix",
+      "lean_fragment": "private def whiddenQuestion11MinkowskiCombination {s d : ℕ} (w : Fin s → ℝ)\n    (P : Fin s → Set (WhiddenQuestion11Space d)) : Set (WhiddenQuestion11Space d) :=\n  {p | ∃ x : Fin s → WhiddenQuestion11Space d, (∀ i, x i ∈ P i) ∧ ∑ i, w i • x i = p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_1,\\ldots,P_s\\subseteq\\mathbb{R}^d$ be integral polytopes, each containing an interior lattice point. Let $\\alpha_i\\in[0,1]$ for $i=1,\\ldots,s$, with $\\sum_{i=1}^s\\alpha_i=1$. Suppose their Minkowski convex combination\n$$\nP=\\alpha_1P_1+\\cdots+\\alpha_sP_s\n$$\nis also an integral polytope. Must $P$ contain an interior lattice point?",
+      "id": "claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d s : ℕ), 0 < s → ∀ (w : Fin s → ℝ) (P : Fin s → Set (WhiddenQuestion11Space d)),\n    (∀ i, 0 ≤ w i ∧ w i ≤ 1) → (∑ i, w i = 1) →\n    (∀ i, whiddenQuestion11IntegralPolytope (P i) ∧ whiddenQuestion11InteriorLattice (P i)) →\n    whiddenQuestion11IntegralPolytope (whiddenQuestion11MinkowskiCombination w P) →\n    whiddenQuestion11InteriorLattice (whiddenQuestion11MinkowskiCombination w P)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d9846cf651a21c1292fbfad6ebda0eb7859a6f2f",
+  "reading": {
+    "en": {
+      "contribution": "The refutation exhibits two six-dimensional integral polytopes, each with an interior lattice point, whose integral Minkowski midpoint has no interior lattice point.",
+      "credit": "Juliet Whidden posed Question 1.1 in arXiv:2612.21284v1. Trureturing gives a full Lean refutation of the universal assertion in WhiddenQuestion11Refutation.result at revision f756fd7a6fd9869b09ad875b9114a42b6a8d663d.",
+      "motivation": "In Ehrhart theory, a full-dimensional lattice polytope has an interior lattice point exactly when its h*-polynomial has full degree. Whidden asks whether this property survives a Minkowski convex combination whose result is again integral.",
+      "statement": "Let $P_1,\\ldots,P_s\\subseteq\\mathbb{R}^d$ be integral polytopes, each containing an interior lattice point. Let $\\alpha_i\\in[0,1]$ for $i=1,\\ldots,s$, with $\\sum_{i=1}^s\\alpha_i=1$. Suppose their Minkowski convex combination\n$$\nP=\\alpha_1P_1+\\cdots+\\alpha_sP_s\n$$\nis also an integral polytope. Must $P$ contain an interior lattice point?",
+      "title": "Interior lattice points in integral Minkowski convex combinations"
+    },
+    "zh": {
+      "contribution": "该反驳构造了两个六维整多胞体，各自都含有内部格点。它们等权的闵可夫斯基凸组合仍是整多胞体，却没有内部格点。",
+      "credit": "Juliet Whidden 在 arXiv:2612.21284v1 提出问题 1.1。Trureturing 在固定版本 f756fd7a6fd9869b09ad875b9114a42b6a8d663d 的定理 WhiddenQuestion11Refutation.result 中给出了对原全称命题的完整 Lean 反驳。",
+      "motivation": "在 Ehrhart 理论中，满维整多胞体含有内部格点，当且仅当其 h* 多项式的次数等于维数。Whidden 问的是，当闵可夫斯基凸组合的结果仍为整多胞体时，这一性质是否保持。",
+      "statement": "设 $P_1,\\ldots,P_s\\subseteq\\mathbb{R}^d$ 为整多胞体，每个都含有内部格点。设对每个 $i=1,\\ldots,s$ 都有 $\\alpha_i\\in[0,1]$，且 $\\sum_{i=1}^s\\alpha_i=1$。假设它们的闵可夫斯基凸组合\n$$\nP=\\alpha_1P_1+\\cdots+\\alpha_sP_s\n$$\n也是整多胞体。$P$ 是否必定含有内部格点？",
+      "title": "整多胞体的闵可夫斯基凸组合中的内部格点"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-191623-4535-IntegralMinkowskiCombinationsPreserveInteriorLatticePoints",
+  "review_scope": {
+    "boundary_cases": "Dimension zero is the one-point space, so every nonempty polytope has its unique lattice point in its interior. A single summand has weight one. Zero weights contribute zero, and a point can still be chosen from each such summand because the summands are nonempty. A positive-weight summand with nonempty ambient interior ensures that the combination is full-dimensional by varying its point while fixing the others.",
+    "correspondence": {
+      "conclusion": "The registered universal assertion requires the integral combination to contain an ambient interior lattice point. The pinned result proves its negation.",
+      "correspondence": "The frozen English manuscript, both official website locales, and the closed Lean proposition agree on the domains, definitions, hypotheses, and consequent. The counterexample specializes the original universal quantifiers to dimension six, two summands, and equal weights.",
+      "definitions": "The coordinate space is Fin d → ℝ with its standard topology. Lattice points are coordinatewise casts from Fin d → ℤ. An integral polytope is the real convex hull of a finite nonempty set of lattice points. The combination consists of all finite weighted sums obtained by choosing one point from each summand.",
+      "hypotheses": "The family is nonempty. Each summand is integral and has an ambient interior lattice point. Every real weight belongs to [0,1], their sum is one, and the combination is integral.",
+      "reviewer": "site-review-0bex66SIUSF4-rJUghCcrts47z6rsFQhGgTiNuW5ffY",
+      "scope": "Question 1.1 is a single yes-or-no question. Conjecture 1.3(ii) is its relative-convexity formulation. The degree-region and translation formulations in (i) and (iii) are separately stated and related by Proposition 2.4. The paper’s dimension-two, dimension-three and common unimodular-matrix results are special cases of the surrounding research.",
+      "source_statement": "Juliet Whidden, arXiv:2612.21284v1, Section 1, Question 1.1, page 1, asks whether integrality of a Minkowski convex combination guarantees an interior lattice point when every integral summand has one. Conjecture 1.3(ii) expresses the same assertion for each dimension in terms of relative convexity. [Whidden, Question 1.1](https://arxiv.org/html/2612.21284v1#S1.Thmthm1) [Conjecture 1.3](https://arxiv.org/html/2612.21284v1#S1.Thmthm3)"
+    },
+    "dependencies": "The target uses Mathlib for real convex hulls, finite sums and the topology of finite real products. Submission.lean imports Target and the full Trureturing certificate at f756fd7a6fd9869b09ad875b9114a42b6a8d663d, using WhiddenQuestion11Refutation.result directly as wishpool_disproof. [Pinned Lean refutation](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S0/Certificates/Geometry/WhiddenQuestion11Refutation.lean#L385-L400)",
+    "domains": "Natural ambient dimension d, positive finite family size s, real weights and coordinates, and integer lattice coordinates. Interior is ambient topological interior.",
+    "nonvacuity": "For d ≥ 1, taking every summand equal to [−1,1]^d gives an integral combination with the origin in its interior. The pinned pair in dimension six meets every hypothesis and its integral midpoint violates the conclusion.",
+    "preparer": "site-publication-d9846cf651a21c1292fbfad6ebda0eb7859a6f2f",
+    "reviewer": "site-review-0bex66SIUSF4-rJUghCcrts47z6rsFQhGgTiNuW5ffY",
+    "source_sha256": "d15b76ed6dd24182529a44f2536891cf82127e0a6dd6a480e0805ba421df9065",
+    "target_digest": "8b7a3bb113b3ec45ebc5533bcb0f51465555b0be847ae5f31fa6dbc4f4686bb5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juliet Whidden"
+    ],
+    "locator": "Section 1, Question 1.1, page 1.",
+    "path": "README.md",
+    "prior_credit": "Juliet Whidden posed the question. Trureturing supplied the six-dimensional counterexample and its Lean refutation, frozen in pull request 44781.",
+    "revision": "d9846cf651a21c1292fbfad6ebda0eb7859a6f2f",
+    "sha256": "d15b76ed6dd24182529a44f2536891cf82127e0a6dd6a480e0805ba421df9065"
+  },
+  "source_digest": "d15b76ed6dd24182529a44f2536891cf82127e0a6dd6a480e0805ba421df9065",
+  "sources": {
+    "README.md": {
+      "sha256": "d15b76ed6dd24182529a44f2536891cf82127e0a6dd6a480e0805ba421df9065"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Combination\nimport Mathlib.Topology.MetricSpace.Pseudo.Pi\nimport Mathlib.Topology.Instances.Real.Lemmas\n\nopen Set\nopen scoped BigOperators\n\nprivate abbrev WhiddenQuestion11Space (d : ℕ) := Fin d → ℝ\n\nprivate def whiddenQuestion11Lattice {d : ℕ} (v : Fin d → ℤ) : WhiddenQuestion11Space d :=\n  fun i => (v i : ℝ)\n\nprivate def whiddenQuestion11IntegralPolytope {d : ℕ} (P : Set (WhiddenQuestion11Space d)) : Prop :=\n  ∃ V : Set (Fin d → ℤ), V.Finite ∧ V.Nonempty ∧ P = convexHull ℝ (whiddenQuestion11Lattice '' V)\n\nprivate def whiddenQuestion11InteriorLattice {d : ℕ} (P : Set (WhiddenQuestion11Space d)) : Prop :=\n  ∃ v : Fin d → ℤ, whiddenQuestion11Lattice v ∈ interior P\n\nprivate def whiddenQuestion11MinkowskiCombination {s d : ℕ} (w : Fin s → ℝ)\n    (P : Fin s → Set (WhiddenQuestion11Space d)) : Set (WhiddenQuestion11Space d) :=\n  {p | ∃ x : Fin s → WhiddenQuestion11Space d, (∀ i, x i ∈ P i) ∧ ∑ i, w i • x i = p}\n\n/-- The universal assertion in Whidden, arXiv:2612.21284v1, Question 1.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d s : ℕ), 0 < s → ∀ (w : Fin s → ℝ) (P : Fin s → Set (WhiddenQuestion11Space d)),\n    (∀ i, 0 ≤ w i ∧ w i ≤ 1) → (∑ i, w i = 1) →\n    (∀ i, whiddenQuestion11IntegralPolytope (P i) ∧ whiddenQuestion11InteriorLattice (P i)) →\n    whiddenQuestion11IntegralPolytope (whiddenQuestion11MinkowskiCombination w P) →\n    whiddenQuestion11InteriorLattice (whiddenQuestion11MinkowskiCombination w P)\n\n",
+    "state": "preparing",
+    "target_digest": "8b7a3bb113b3ec45ebc5533bcb0f51465555b0be847ae5f31fa6dbc4f4686bb5"
+  },
+  "target_id": "proposition"
+}

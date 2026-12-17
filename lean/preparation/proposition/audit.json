@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton generating set counts as integral. The separate ambient interior hypothesis forces each summand to be full-dimensional. In dimension zero the sole nonempty polytope is the entire space.",
+      "clause": "integral",
+      "conclusion": "The predicate supplies the two integrality requirements in Question 1.1 and is witnessed for all three polytopes in the refutation.",
+      "definitions": "Fin d → ℝ models real d-space, and the coordinatewise cast embeds the integer lattice. The target takes the real convex hull of the image of the finite nonempty generating set.",
+      "dependencies": "Mathlib supplies sets and convex hulls. The pinned integral_Q lemma proves the witness integrality by endpoint generators and section interpolation. [Pinned Lean refutation](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S0/Certificates/Geometry/WhiddenQuestion11Refutation.lean#L385-L400)",
+      "hypotheses": "Every summand and the weighted result must each satisfy this same integrality predicate.",
+      "nonvacuity": "In the pinned proof, each Q(a) for a = 0, 1, 2 is the hull of integer generators at heights 0 and 4. The construction includes the cases in which one of the simplex factors has size zero.",
+      "quantifiers": "The target quantifies over every natural dimension and every positive finite family size. Each integral polytope has its own existentially quantified finite nonempty generating set.",
+      "scope_and_credit": "The finite-hull convention encodes Whidden’s integer-vertex convention on page 3. Trureturing supplies the integral witness polytopes. [Whidden, Question 1.1](https://arxiv.org/html/2612.21284v1#S1.Thmthm1) [Pinned Lean refutation](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S0/Certificates/Geometry/WhiddenQuestion11Refutation.lean#L385-L400)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A point on the boundary does not qualify. Positive-radius balls witness ambient interior for both endpoint lattice points and for a real point of Q(1).",
+      "clause": "interior",
+      "conclusion": "The consequent requires an interior lattice point of the combination. In the pinned midpoint Q(1), strict inequalities force any such point to have t=2 and 2z=3, which is impossible over integers.",
+      "definitions": "The Lean interior is the ambient topological interior in Fin d → ℝ. The lattice is the image of integer vectors under coordinatewise casting.",
+      "dependencies": "Mathlib supplies the finite-product topology. The pinned source proves ball inclusion and derives strict inequalities by coordinate perturbations before using integer arithmetic. [Pinned Lean refutation](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S0/Certificates/Geometry/WhiddenQuestion11Refutation.lean#L385-L400)",
+      "hypotheses": "An interior lattice point is required in each input polytope. The assumption section explicitly gives ambient interior in both website locales.",
+      "nonvacuity": "The explicit endpoint witnesses are (3,2,1,1,1,1) for Q(0) and (1,1,1,1,1,1) for Q(2).",
+      "quantifiers": "For each summand, and separately for the combination in the consequent, the predicate asks for at least one integer vector whose real image lies in the interior.",
+      "scope_and_credit": "Whidden poses the question about interior lattice points. Trureturing gives the endpoints’ witnesses and proves the midpoint hollow. [Whidden, Question 1.1](https://arxiv.org/html/2612.21284v1#S1.Thmthm1) [Pinned Lean refutation](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S0/Certificates/Geometry/WhiddenQuestion11Refutation.lean#L385-L400)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights of zero or one are allowed. A zero-weight index still admits a point choice because its polytope is nonempty. With one summand the combination equals that summand.",
+      "clause": "mix",
+      "conclusion": "The set in the integrality hypothesis is the same set in the interior-lattice-point consequent. The refutation proves equality of the actual midpoint with Q(1) in both directions.",
+      "definitions": "The finite sum of the real scalar multiples of the chosen points defines Minkowski combination membership.",
+      "dependencies": "Mathlib supplies finite sums and scalar multiplication. The certificate proves midpoint_eq by the defining linear inequalities and the common section parametrization. [Pinned Lean refutation](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S0/Certificates/Geometry/WhiddenQuestion11Refutation.lean#L385-L400)",
+      "hypotheses": "The claim requires s ≥ 1, weights in [0,1] summing to one, and integrality of the resulting set.",
+      "nonvacuity": "The witness chooses two weights of 1/2. For any point in Q(1), its height and simplex parameters determine points in Q(0) and Q(2) whose average is the given point.",
+      "quantifiers": "For each candidate point, set membership existentially quantifies a choice of one point from every member of the finite indexed family.",
+      "scope_and_credit": "Whidden’s Question 1.1 concerns Minkowski sums with convex weights. Trureturing gives the midpoint identity that meets the integral-output hypothesis. [Whidden, Question 1.1](https://arxiv.org/html/2612.21284v1#S1.Thmthm1) [Pinned Lean refutation](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S0/Certificates/Geometry/WhiddenQuestion11Refutation.lean#L385-L400)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal target includes d=0, s=1, and zero weights. It also includes the two-summand positive-weight case that supplies the refutation.",
+      "clause": "claim",
+      "conclusion": "The positive target requires an interior lattice point in the combination. WhiddenQuestion11Refutation.result negates the whole universal assertion at d=6 and s=2.",
+      "definitions": "The proposition combines precisely the finite-hull, ambient-interior and pointwise weighted-sum definitions in the other clauses.",
+      "dependencies": "The pinned result at f756fd7a6fd9869b09ad875b9114a42b6a8d663d negates the same definition of the claim. Submission.lean imports that certificate and uses the theorem directly at the frozen target. The host target CI verifies that submission. [Pinned Lean refutation](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S0/Certificates/Geometry/WhiddenQuestion11Refutation.lean#L385-L400)",
+      "hypotheses": "Every weight is in [0,1], the weights sum to one, every summand is integral and contains an interior lattice point, and the combination is integral.",
+      "nonvacuity": "Both summands and their actual midpoint are integral and full-dimensional. The summands contain explicit interior lattice points and the midpoint is hollow.",
+      "quantifiers": "For all natural d and s with s > 0, and for every real weight family and family of sets of real d-vectors, the hypotheses imply the consequent.",
+      "scope_and_credit": "Juliet Whidden posed Question 1.1. Conjecture 1.3(ii) gives its relative-convexity formulation, while Proposition 2.4 relates the separately stated (i) and (iii). Trureturing supplies the full Lean refutation of Question 1.1. [Whidden, Question 1.1](https://arxiv.org/html/2612.21284v1#S1.Thmthm1) [Conjecture 1.3](https://arxiv.org/html/2612.21284v1#S1.Thmthm3) [Pinned Lean refutation](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S0/Certificates/Geometry/WhiddenQuestion11Refutation.lean#L385-L400)",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b5a26180d23a154ca9c3c9c2955c42ad71966cfea9d89e6afe3043e3a6d26738",
+  "repository": "lean4human/L4H-20261217-191623-4535-IntegralMinkowskiCombinationsPreserveInteriorLatticePoints",
+  "reviewer_operation": "site-review-0bex66SIUSF4-rJUghCcrts47z6rsFQhGgTiNuW5ffY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review coordinate is revision 1 and source revision d9846cf651a21c1292fbfad6ebda0eb7859a6f2f. The production admin snapshot identifies the same problem as the review context and stored references. Its revision and publishedRevision are both 1. This audit takes the authenticated submission comparison, with subject-list normalization, from the supplied provenance. The English website title, statement, source and assumptions match the corresponding frozen README fields byte for byte. The Chinese statement gives the same integral summands with interior lattice points, weights in [0,1] summing to one, integral Minkowski combination and question about an interior lattice point in that combination. The Chinese assumptions specify arbitrary dimension, s ≥ 1, a finite nonempty lattice generating set, ambient topological interior, and a point chosen from each summand. Page 1 poses Question 1.1 and page 3 describes integrality by integer vertices, equivalent to being the convex hull of a finite nonempty set of integer points. The stored open-as-of date is the historical source date shown on the arXiv v1 text. The stored prior-solution reference gives the later full Lean refutation, and the PR reference documents the frozen counterexample package. Example 5.4 has a nonintegral combination. The pinned Q(1) midpoint satisfies the original integrality hypothesis. The source establishes integrality of Q(0), Q(1) and Q(2) from integer generators of the sections at heights 0 and 4 and interpolation between them. Matching heights and simplex parameters gives the reverse inclusion in the midpoint equality. The endpoints have ambient interior lattice points (3,2,1,1,1,1) and (1,1,1,1,1,1), and the midpoint has nonempty ambient interior as witnessed by an open ball. Any interior lattice point of Q(a) must satisfy t+a=3 and 2z=t+1 by the strict inequalities and integrality. At a=1 this forces 2z=3. The pinned claim and frozen target agree after renaming their declarations and normalizing whitespace. Submission.lean applies the pinned theorem directly. This approval is for source correspondence and scope. The host target CI handles compilation and kernel verification of the submission. [Whidden, Question 1.1](https://arxiv.org/html/2612.21284v1#S1.Thmthm1) [Pinned Lean refutation](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S0/Certificates/Geometry/WhiddenQuestion11Refutation.lean#L385-L400) [Trureturing PR 44781](https://github.com/the-omega-institute/trureturing/pull/44781)",
+  "source_digest": "d15b76ed6dd24182529a44f2536891cf82127e0a6dd6a480e0805ba421df9065",
+  "target_id": "proposition"
+}
