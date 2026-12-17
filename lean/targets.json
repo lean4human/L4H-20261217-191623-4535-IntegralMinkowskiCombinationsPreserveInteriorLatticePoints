@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-191623-4535-IntegralMinkowskiCombinationsPreserveInteriorLatticePoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8b7a3bb113b3ec45ebc5533bcb0f51465555b0be847ae5f31fa6dbc4f4686bb5",
+      "source": {
+        "revision": "d9846cf651a21c1292fbfad6ebda0eb7859a6f2f",
+        "path": "README.md",
+        "sha256": "d15b76ed6dd24182529a44f2536891cf82127e0a6dd6a480e0805ba421df9065",
+        "authors": [
+          "Juliet Whidden"
+        ],
+        "locator": "Section 1, Question 1.1, page 1.",
+        "prior_credit": "Juliet Whidden posed the question. Trureturing supplied the six-dimensional counterexample and its Lean refutation, frozen in pull request 44781."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $P_1,\\ldots,P_s\\subseteq\\mathbb{R}^d$ be integral polytopes, each containing an interior lattice point. Let $\\alpha_i\\in[0,1]$ for $i=1,\\ldots,s$, with $\\sum_{i=1}^s\\alpha_i=1$. Suppose their Minkowski convex combination\n$$\nP=\\alpha_1P_1+\\cdots+\\alpha_sP_s\n$$\nis also an integral polytope. Must $P$ contain an interior lattice point?",
+          "title": "Interior lattice points in integral Minkowski convex combinations",
+          "value": "Record the exact preservation question and connect it to the checked six-dimensional counterexample."
+        },
+        "zh": {
+          "statement": "设 $P_1,\\ldots,P_s\\subseteq\\mathbb{R}^d$ 为整多胞体，每个都含有内部格点。设对每个 $i=1,\\ldots,s$ 都有 $\\alpha_i\\in[0,1]$，且 $\\sum_{i=1}^s\\alpha_i=1$。假设它们的闵可夫斯基凸组合\n$$\nP=\\alpha_1P_1+\\cdots+\\alpha_sP_s\n$$\n也是整多胞体。$P$ 是否必定含有内部格点？",
+          "title": "整多胞体的闵可夫斯基凸组合中的内部格点",
+          "value": "准确记录内部格点的保持性问题，并将其与经过形式化验证的六维反例关联。"
+        }
+      }
+    }
+  }
 }
